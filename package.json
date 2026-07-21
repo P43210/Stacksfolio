@@ -1,0 +1,26 @@
+{
+  "name": "stacksfolio",
+  "version": "3.0.0",
+  "description": "Stacksfolio - your Stacks, in one view. A full Stacks web app: wallet-connect accounts, multi-wallet favorites, portfolio/stacking/BNS/sBTC dashboards, a BNS watchlist, historical charts, light/dark theme, and Zero Authority DAO bounty discovery with win tracking and category-based recommendations.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@stacks/encryption": "^7.5.0",
+    "@stacks/transactions": "^7.5.0",
+    "better-sqlite3": "^12.11.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "node-cache": "^5.1.2"
+  },
+  "license": "MIT"
+}
