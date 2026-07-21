@@ -1011,7 +1011,7 @@ function renderBountyBrowseList(data) {
     const recommended = data.personalized && b.recommendedScore > 0;
     const reward = b.totalPayment != null ? BOUNTY_REWARD_FORMAT.format(b.totalPayment) : "-";
     return `
-      <article class="bounty-browse-card">
+      <a class="bounty-browse-card" href="https://zeroauthoritydao.com/bounty/${encodeURIComponent(b.id)}" target="_blank" rel="noopener noreferrer">
         <div class="bounty-browse-main">
           <span class="bounty-browse-name">${b.name || b.id}</span>
           <div class="bounty-browse-meta">
@@ -1021,7 +1021,7 @@ function renderBountyBrowseList(data) {
           </div>
         </div>
         <div class="bounty-browse-reward">${reward}<small>reward</small></div>
-      </article>
+      </a>
     `;
   }).join("");
 }
@@ -1305,21 +1305,25 @@ function renderBounties(data) {
   }
 
   const winsList = data.wins.slice(0, 5).map((w) => `
-    <li class="bounty-item">
-      <span class="bounty-item-name">${w.name || w.id}</span>
-      <span class="bounty-item-meta">
-        <span class="badge badge--active" style="font-size:11px; padding:2px 8px;">Won</span>
-        ${w.totalPayment ? `<span class="bounty-item-reward">${w.totalPayment}</span>` : ""}
-      </span>
+    <li>
+      <a class="bounty-item" href="https://zeroauthoritydao.com/bounty/${encodeURIComponent(w.id)}" target="_blank" rel="noopener noreferrer">
+        <span class="bounty-item-name">${w.name || w.id}</span>
+        <span class="bounty-item-meta">
+          <span class="badge badge--active" style="font-size:11px; padding:2px 8px;">Won</span>
+          ${w.totalPayment ? `<span class="bounty-item-reward">${w.totalPayment}</span>` : ""}
+        </span>
+      </a>
     </li>
   `).join("");
 
   const otherSubmissions = data.submissions.filter((s) => !s.won).slice(0, 5).map((s) => `
-    <li class="bounty-item">
-      <span class="bounty-item-name">${s.name || s.id}</span>
-      <span class="bounty-item-meta">
-        <span class="badge ${s.bountyCompleted ? "badge--inactive" : "badge--active"}" style="font-size:11px; padding:2px 8px;">${s.bountyCompleted ? "Completed" : "Open"}</span>
-      </span>
+    <li>
+      <a class="bounty-item" href="https://zeroauthoritydao.com/bounty/${encodeURIComponent(s.id)}" target="_blank" rel="noopener noreferrer">
+        <span class="bounty-item-name">${s.name || s.id}</span>
+        <span class="bounty-item-meta">
+          <span class="badge ${s.bountyCompleted ? "badge--inactive" : "badge--active"}" style="font-size:11px; padding:2px 8px;">${s.bountyCompleted ? "Completed" : "Open"}</span>
+        </span>
+      </a>
     </li>
   `).join("");
 

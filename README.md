@@ -25,6 +25,8 @@ Built in five phases, each verified against a running server before moving on:
 
 **Intentionally left out:** AI short-term price prediction — flagged as unreliable and a bad fit for a community tool; open to a reframed version (volatility/trend indicators) if wanted later, but not built as originally described.
 
+**Post-launch fixes:** bounty cards (on both the Bounties browse page and Profile's "My Bounties") now link out to the real bounty page on `zeroauthoritydao.com`, opening in a new tab. The sidebar logo also now fails gracefully (hides itself) instead of showing a broken-image icon if it can't load for any reason.
+
 - ✅ **Compare wallets:** a new page (2–6 wallets/BNS names side by side) reusing the existing portfolio/stacking/BNS/bounties endpoints — no new backend needed. Each wallet resolves and fetches independently, so one failed lookup doesn't block the others; failed metrics render as "-" rather than breaking the table.
 
 ## Setup: Zero Authority bounties (optional)
@@ -116,3 +118,11 @@ public/                    Frontend (index.html, styles.css, app.js, assets/)
 ## Deploying
 
 Any Node-friendly host works (Render, Railway, Fly.io, a VPS). Run `npm install && npm start` with `PORT` set by the platform, and make sure the `data/` directory persists between deploys (it holds the SQLite database and JWT secret).
+
+**Do not deploy this to Vercel (or any serverless-function host) as-is.** This app uses a native module (`better-sqlite3`), writes real files to disk (`data/`), and runs background timers (`setInterval` for bounty sync) — all incompatible with a stateless serverless function model. It will crash with `FUNCTION_INVOCATION_FAILED`. Use a host that runs a persistent Node process instead (Render, Railway, Fly.io, a VPS all work correctly, verified).
+
+**If some routes 404 in production but others work** (e.g., `/api/favorites`, `/api/bounties/*` fail while the Home dashboard works fine): this has always tested clean in every version shipped from here — every route, verified live, before packaging. A selective 404 pattern like that almost always means the deployed code isn't the full/latest version. Checklist:
+- Confirm every file in this zip actually made it to your host (especially `public/assets/`, and every file under `routes/` and `lib/`)
+- If deploying via git, check `.gitignore` isn't accidentally excluding something it shouldn't
+- Redeploy from a clean pull/upload of this exact zip rather than an incremental update
+- Hit `/api/health` and `/api/bounties/categories` directly in a browser to confirm the live server matches what's expected before troubleshooting further

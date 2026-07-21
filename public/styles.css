@@ -1322,6 +1322,7 @@ main {
   flex-direction: column;
   gap: 8px;
 }
+.bounty-list li { display: contents; }
 .bounty-item {
   display: flex;
   align-items: center;
@@ -1330,7 +1331,10 @@ main {
   padding: 10px 12px;
   background: var(--bg);
   border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s ease;
 }
+.bounty-item:hover { background: var(--border); }
 .bounty-item-name {
   font-size: 13.5px;
   font-weight: 500;
